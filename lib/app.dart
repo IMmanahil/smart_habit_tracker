@@ -34,9 +34,7 @@ class _MyAppState extends State<MyApp> {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        // HabitProvider already in main.dart
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => HabitProvider())],
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
         title: 'Smart Habit Tracker',
