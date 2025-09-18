@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "488831714488",
+    "project_id": "smarthabittracker-897c7",
+    "storage_bucket": "smarthabittracker-897c7.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:488831714488:android:98350897bb4363a7a3e04d",
+        "android_client_info": {
+          "package_name": "com.example.smart_habit_tracker"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBfWk0wvjJhbY6V2DLb2Hs0lXfyVbkAdH4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -4,12 +4,12 @@ import 'package:hive/hive.dart';
 part 'badge.g.dart';
 
 @HiveType(typeId: 1)
-class Badge {
+class Badge extends HiveObject {
   @HiveField(0)
   final String title;
 
   @HiveField(1)
-  final Color color;
+  final int colorValue; // Store color as int for Hive
 
   @HiveField(2)
   final int streakRequired;
@@ -22,9 +22,18 @@ class Badge {
 
   Badge({
     required this.title,
-    required this.color,
+    required Color color,
     required this.streakRequired,
     required this.lottieAsset,
     this.isUnlocked = false,
-  });
+  }) : colorValue = color.value;
+
+  /// Get Flutter Color from stored int
+  Color get color => Color(colorValue);
+
+  /// Unlock the badge
+  void unlock() => isUnlocked = true;
+
+  /// Check if badge can be unlocked given a streak
+  bool canUnlock(int streak) => streak >= streakRequired;
 }

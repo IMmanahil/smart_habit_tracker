@@ -18,6 +18,8 @@ class HabitDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provider = Provider.of<HabitProvider>(context);
+    final size = MediaQuery.of(context).size;
+    final isLargeScreen = size.width > 600;
 
     return Scaffold(
       appBar: AppBar(
@@ -67,6 +69,8 @@ class HabitDetailScreen extends StatelessWidget {
             },
           ),
         ],
+        backgroundColor: AppColors.primaryPurple,
+        elevation: 0,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -74,14 +78,17 @@ class HabitDetailScreen extends StatelessWidget {
           child: Column(
             children: [
               /// Streak & Progress Ring
-              Row(
+              Flex(
+                direction: isLargeScreen ? Axis.horizontal : Axis.vertical,
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   ProgressRing(
                     progress: _streakProgress(),
-                    size: 100,
+                    size: 120,
                     color: Color(habit.colorValue),
                   ),
+                  const SizedBox(height: 16, width: 16),
                   Column(
                     children: [
                       const Text(
@@ -112,6 +119,7 @@ class HabitDetailScreen extends StatelessWidget {
           ),
         ),
       ),
+      backgroundColor: const Color(0xFF0D1B2A),
     );
   }
 
@@ -134,8 +142,12 @@ class HabitDetailScreen extends StatelessWidget {
         rightChevronIcon: Icon(Icons.chevron_right, color: Colors.white),
       ),
       calendarStyle: CalendarStyle(
-        todayDecoration: const BoxDecoration(
-          color: Colors.white24,
+        todayDecoration: BoxDecoration(
+          color: AppColors.accentAqua.withOpacity(0.6),
+          shape: BoxShape.circle,
+        ),
+        selectedDecoration: BoxDecoration(
+          color: AppColors.successGreen,
           shape: BoxShape.circle,
         ),
         defaultTextStyle: const TextStyle(color: Colors.white70),
@@ -144,7 +156,7 @@ class HabitDetailScreen extends StatelessWidget {
       calendarBuilders: CalendarBuilders(
         markerBuilder: (_, date, __) {
           if (completedDays.contains(date)) {
-            return const Positioned(
+            return Positioned(
               bottom: 6,
               child: Icon(
                 Icons.check_circle,

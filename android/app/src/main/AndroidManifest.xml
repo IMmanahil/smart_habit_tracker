@@ -1,4 +1,5 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+package="com.example.smart_habit_tracker">
     <application
         android:label="smart_habit_tracker"
         android:name="${applicationName}"

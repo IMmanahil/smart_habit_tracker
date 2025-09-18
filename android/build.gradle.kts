@@ -1,3 +1,18 @@
+// Top-level build.gradle.kts
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        // Firebase Gradle plugin
+        classpath("com.google.gms:google-services:4.3.15")
+        // Optional: Android Gradle plugin version (agar nahi diya to default use hoga)
+        classpath("com.android.tools.build:gradle:8.1.1")
+    }
+}
+
 allprojects {
     repositories {
         google()
